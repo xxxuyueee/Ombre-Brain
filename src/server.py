@@ -55,6 +55,7 @@ from ombrebrain.them import ThemService, ThemStore, ThemToolGate
 from ombrebrain.you import YouService, YouStore, YouToolGate
 from ombrebrain.security.deployment_profile import enforce_mcp_network_guard
 from ombrebrain.protocol.strict_schema import harden_registered_tools
+from slim_tools import apply_slim_tools
 from import_memory import ImportEngine
 from migrate_engine import MigrateEngine
 from utils import get_version, load_config, setup_logging
@@ -1342,6 +1343,14 @@ try:
     logger.debug("advertised schema hardened for %d tools", _hardened)
 except Exception as _harden_exc:  # noqa: BLE001 - 压不平也要能起服务
     logger.warning("advertised schema hardening unavailable: %s", _harden_exc)
+
+# 可选的精简说明（OMBRE_SLIM_TOOLS=true）。放在压平之后，免得又被原版覆盖。
+try:
+    _slimmed = apply_slim_tools(mcp)
+    if _slimmed:
+        logger.info("slim tool descriptions enabled for %d tools", _slimmed)
+except Exception as _slim_exc:  # noqa: BLE001 - 换不上短说明就用原版
+    logger.warning("slim tool descriptions unavailable: %s", _slim_exc)
 
 
 # You 与 Them 是仅有的两个动态工具：各自按持久开关在唯一连接器 /mcp 上

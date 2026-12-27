@@ -7,8 +7,8 @@
     },
     {
       "path": "frontend/dashboard.html",
-      "sha256": "372237698aaed9901f47c1e9d39d62dd7a6326a72feebfdc26d382c4f520a8c1",
-      "size": 574294
+      "sha256": "63298f4c4003700e90655d885931a99bbb57fc88543384e3a122975a875fb0e6",
+      "size": 574362
     },
     {
       "path": "frontend/favicon.svg",
@@ -557,13 +557,18 @@
     },
     {
       "path": "src/server.py",
-      "sha256": "02107c88da366840c08b98bf8493910c57fb01f7cede781d431d187c914b83ed",
-      "size": 80622
+      "sha256": "c5cf423beb6839483ff32e4eb47d0e3b549c8b13437eec4e316042a2ef0326c1",
+      "size": 81053
     },
     {
       "path": "src/server_app.py",
       "sha256": "47f7e086a68d5ae4e5cfb324fd21af0d638cf2ba5866b2bcd0db4cfa2d0cab8f",
       "size": 29333
+    },
+    {
+      "path": "src/slim_tools.py",
+      "sha256": "29402cd3773cbc30f112f0cbeb8a560759e1459734d260554aa3382c436ccabf",
+      "size": 12525
     },
     {
       "path": "src/tools/__init__.py",
