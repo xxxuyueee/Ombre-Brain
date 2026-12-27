@@ -1,0 +1,37 @@
+name: Slim tools check
+
+# 只跑功能测试。tests.yml 的安全检查照旧单独报告，不在这里跳过或放宽。
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: |
+          python -m pip install "uv==0.11.23"
+          uv pip sync requirements-dev.lock.txt --require-hashes --system
+      - name: Slim tools tests
+        run: python -m pytest tests/test_slim_tools.py -v --asyncio-mode=auto
+      - name: Full suite, slim tools off (default)
+        run: python -m pytest tests -q --asyncio-mode=auto
+      - name: Start-up with slim tools on
+        env:
+          OMBRE_SLIM_TOOLS: 'true'
+        run: |
+          cd src && python - <<'PY'
+          import asyncio, server
+          tools = {t.name: t for t in asyncio.run(server.mcp.list_tools())}
+          for n in ("breath", "breath_search", "hold", "trace", "dream", "feel", "I"):
+              print(n, len(tools[n].description), len(tools[n].inputSchema["properties"]))
+          assert len(tools["trace"].description) < 900 and len(tools) >= 16
+          PY

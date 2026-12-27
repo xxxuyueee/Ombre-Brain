@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="apple-touch-icon" href="/static/icon.svg">
 <link rel="manifest" href="/static/manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@1.24.0/dist/umd/lucide.min.js"
         integrity="sha384-mooE85Luwgx+AyykX7e90VcN8/QCFTSIwPuHLmvcsLVoA0en7lKYb9XlOzn5G2co"
         crossorigin="anonymous" defer></script>
@@ -48,7 +48,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Share Tech Mono', 'Noto Sans SC', system-ui, sans-serif;
+    font-family: 'IBM Plex Mono', 'Noto Sans SC', system-ui, sans-serif;
     font-weight: 400;
     background: var(--bg);
     color: var(--text);
@@ -379,8 +379,9 @@
     letter-spacing: 0.2px;
   }
   .detail-content {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.75;
+    letter-spacing: 0;
     white-space: pre-wrap;
     background: var(--surface);
     padding: 20px;
@@ -1265,7 +1266,7 @@
     box-shadow: 0 12px 48px var(--shadow-dark-subtle), -6px 0 24px rgba(150,138,116,0.15) !important;
     background: var(--surface);
   }
-  .detail-panel h2 { font-family:'Share Tech Mono',monospace; letter-spacing: 1px; color: var(--text); }
+  .detail-panel h2 { font-family:'IBM Plex Mono','Noto Sans SC',monospace; letter-spacing: 0; color: var(--text); }
   .detail-panel-header {
     background: var(--surface) !important;
     border-radius: var(--shell-radius) var(--shell-radius) 0 0;
